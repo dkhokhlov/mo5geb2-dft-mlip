@@ -1,6 +1,6 @@
 <div align="center">
 
-# Mo₅GeB₂ Superconductor: DFT and Machine-Learned Atomistic Simulations
+# Mo₅GeB₂ Superconductor: DFT and Machine-Learned Interatomic Potentials
 
 **Ab initio electronic structure, machine-learned phonon calculations, and electron–phonon coupling estimation for a GNoME-identified stable crystal.**
 
