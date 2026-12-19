@@ -57,7 +57,7 @@ Mo₅GeB₂ was flagged as thermodynamically stable by Google's **GNoME** screen
 My calculation picks up the story from the atomic coordinates and reproduces this picture from first principles:
 
 - **DFT** (GPAW, PBE) finds a thoroughly metallic system: **10 bands** cross the Fermi level, with a large density of states **N(E_F) = 21.6 states/eV** — the fingerprint of **Mo 4d electrons** piled up near E_F, exactly the electronic structure that favors Cooper pairing
-- **MACE-MP-0** (machine-learned interatomic potential) confirms the structure is **dynamically stable** — no imaginary phonon modes — with a logarithmic average phonon frequency **omega_log = 278 K** (23.97 meV) and a highest mode at **61.7 meV**. This ran in **45 seconds** vs. hours for equivalent DFPT
+- **MACE-MP-0** (machine-learned interatomic potential) supports the **dynamical stability** of the structure — no significant imaginary phonon modes along the sampled high-symmetry path — with an approximate logarithmic average phonon frequency **omega_log = 278 K** (23.97 meV) and a highest sampled mode at **61.7 meV**. This calculation ran in **45 seconds**, compared with typical DFPT calculation times of several hours.
 - Feeding both into the **McMillan formula** and back-calculating from the experimental T_c gives **lambda = 0.65** — landing squarely in the **intermediate coupling** regime that Ruan et al. reported independently from heat capacity measurements
 - The whole pipeline — crystal structure to **T_c = 5.8 K** — runs in **under 10 minutes** on 96 threads
 
