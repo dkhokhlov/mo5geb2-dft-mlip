@@ -382,7 +382,7 @@ If you use this work in academic research, please cite it (see "Cite this reposi
 ```bibtex
 @software{khokhlov2026mo5geb2,
   author = {Khokhlov, Dmitri Yu.},
-  title = {Mo5GeB2 DFT + MLIP Electronic Structure and Phonon Calculations},
+  title = {{Mo5GeB2} Superconductor: {DFT} and Machine-Learned Interatomic Potentials},
   year = {2026},
   url = {https://github.com/dkhokhlov/mo5geb2-dft-mlip}
 }
