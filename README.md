@@ -1,8 +1,8 @@
 <div align="center">
 
-# Mo₅GeB₂ Materials Simulation
+# Mo₅GeB₂ Superconductor: DFT and Machine-Learned Atomistic Simulations
 
-**Ab initio electronic structure and phonon calculations for a GNoME-predicted superconductor**
+**Ab initio electronic structure, machine-learned phonon calculations, and electron–phonon coupling estimation for a GNoME-identified stable crystal.**
 
 [![Python](https://img.shields.io/badge/python-3.11+-3776ab?style=flat&logo=python&logoColor=white)](https://python.org)
 [![GPAW](https://img.shields.io/badge/DFT-GPAW_25.7-2563eb?style=flat)](https://wiki.fysik.dtu.dk/gpaw/)
