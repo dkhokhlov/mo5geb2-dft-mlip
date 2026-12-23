@@ -69,8 +69,8 @@ def build_crystal():
 
 
 def outpath(prefix: str, filename: str) -> str:
-    """Build output file path: {prefix}/{filename}"""
-    return os.path.join(prefix, filename)
+    """Build output file path: results/{prefix}/{filename}"""
+    return os.path.join('results', prefix, filename)
 
 
 def read_n_ef(prefix: str) -> float:
@@ -477,7 +477,7 @@ def main() -> None:
     t_total = time.time()
 
     # Create output directory
-    os.makedirs(args.prefix, exist_ok=True)
+    os.makedirs(os.path.join('results', args.prefix), exist_ok=True)
 
     # Build crystal
     atoms = build_crystal()

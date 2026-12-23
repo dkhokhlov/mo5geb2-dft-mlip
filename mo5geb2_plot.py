@@ -353,12 +353,18 @@ def main() -> None:
     args = parse_args()
     prefix = args.prefix
 
-    # Input files are in {prefix}/ directory
-    outdir = prefix
+    # Input files are in results/{prefix}/ (current layout)
+    outdir = os.path.join('results', prefix)
     dos_file = os.path.join(outdir, f'{prefix}_dos.dat')
     bands_file = os.path.join(outdir, f'{prefix}_bands.json')
 
-    # Fall back to current directory if not in subdir (backward compat)
+    # Fall back to {prefix}/ (old layout) then current directory (backward compat)
+    if not os.path.exists(dos_file) and os.path.exists(os.path.join(prefix, f'{prefix}_dos.dat')):
+        dos_file = os.path.join(prefix, f'{prefix}_dos.dat')
+        outdir = prefix
+    if not os.path.exists(bands_file) and os.path.exists(os.path.join(prefix, f'{prefix}_bands.json')):
+        bands_file = os.path.join(prefix, f'{prefix}_bands.json')
+        outdir = prefix
     if not os.path.exists(dos_file) and os.path.exists(f'{prefix}_dos.dat'):
         dos_file = f'{prefix}_dos.dat'
         outdir = '.'

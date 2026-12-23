@@ -76,7 +76,7 @@ This workflow demonstrates a **DFT + MLIP** → property estimation pipeline: ab
 
 ### Electronic band structure + DOS
 
-![Band structure and DOS](mo5geb2/mo5geb2_combined.png)
+![Band structure and DOS](results/mo5geb2/mo5geb2_combined.png)
 
 <details>
 <summary>ASCII output (click to expand)</summary>
@@ -147,7 +147,7 @@ This workflow demonstrates a **DFT + MLIP** → property estimation pipeline: ab
 
 ### Phonon dispersion + McMillan T_c
 
-![Phonon dispersion](mo5geb2/mo5geb2_phonon_bands.png)
+![Phonon dispersion](results/mo5geb2/mo5geb2_phonon_bands.png)
 
 <details>
 <summary>McMillan lambda scan (click to expand)</summary>
@@ -286,7 +286,7 @@ mpirun -np 96 --use-hwthread-cpus python mo5geb2_dft.py \
     --cutoff 500 --kpts 6 6 4 --smearing 0.05
 ```
 
-All output goes to `mo5geb2/` (configurable via `--prefix`).
+All output goes to `results/mo5geb2/` (configurable via `--prefix`).
 
 ### Plotting
 
@@ -327,18 +327,19 @@ python mo5geb2_phonons.py --mu-star 0.10
 ## Output structure
 
 ```
-mo5geb2/
-  mo5geb2_gs.gpw             # GPAW ground state (restart file)
-  mo5geb2_scf.txt            # SCF convergence log
-  mo5geb2_dos.dat            # Density of states
-  mo5geb2_bands.json         # Band structure (ASE format)
-  mo5geb2_bands.txt          # Band calculation log
-  mo5geb2_dos.png            # DOS plot
-  mo5geb2_bands.png          # Band structure plot
-  mo5geb2_combined.png       # Side-by-side DOS + bands
-  mo5geb2_phonon_bands.dat   # Phonon dispersion data
-  mo5geb2_phonon_dos.dat     # Phonon DOS
-  mo5geb2_phonon_bands.png   # Phonon dispersion plot
+results/
+  mo5geb2/                   # canonical run (tracked: *.png only; data/caches gitignored)
+    mo5geb2_gs.gpw           # GPAW ground state (restart file)
+    mo5geb2_scf.txt          # SCF convergence log
+    mo5geb2_dos.dat          # Density of states
+    mo5geb2_bands.json       # Band structure (ASE format)
+    mo5geb2_bands.txt        # Band calculation log
+    mo5geb2_dos.png          # DOS plot                  (tracked)
+    mo5geb2_bands.png        # Band structure plot       (tracked)
+    mo5geb2_combined.png     # Side-by-side DOS + bands  (tracked)
+    mo5geb2_phonon_bands.dat # Phonon dispersion data
+    mo5geb2_phonon_dos.dat   # Phonon DOS
+    mo5geb2_phonon_bands.png # Phonon dispersion plot    (tracked)
 ```
 
 ## Crystal structure

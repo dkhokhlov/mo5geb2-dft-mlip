@@ -105,7 +105,7 @@ def parse_args() -> argparse.Namespace:
     args = parser.parse_args()
 
     # Output directory is the prefix name
-    args.outdir = args.prefix
+    args.outdir = os.path.join('results', args.prefix)
     # Default gpw path goes into outdir
     if args.gpw == 'mo5geb2_gs.gpw':
         args.gpw = os.path.join(args.outdir, f'{args.prefix}_gs.gpw')

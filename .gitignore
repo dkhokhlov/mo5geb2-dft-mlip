@@ -2,7 +2,13 @@
 *.dat
 *.png
 mo5geb2_phonon/
-mo5geb2/
+# All computational output lives under results/. Re-include only the
+# README-rendered PNGs for the canonical mo5geb2 run; everything else
+# (data, caches, logs, repro runs) stays ignored.
+results/*
+!results/mo5geb2/
+results/mo5geb2/*
+!results/mo5geb2/*.png
 
 
 __pycache__/
