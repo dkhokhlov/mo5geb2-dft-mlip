@@ -222,7 +222,6 @@ Crystal structure (ICSD/GNoME)
 | Cores | 48 physical / 96 threads, AVX-512 |
 | RAM | 1152 GB DDR4 ECC @ 3200 MHz |
 | L3 cache | 70 MB (35 MB per socket) |
-| GPU | NVIDIA Quadro P1000 (sm_61, 4 GB) — unused: too old for PyTorch sm_70+ kernels |
 
 DFT runtimes above were measured with `mpirun -np 96 --use-hwthread-cpus`.
 Verified on Debian 13 (trixie), kernel 6.12. The pipeline is not
