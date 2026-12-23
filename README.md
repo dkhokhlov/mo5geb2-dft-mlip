@@ -195,8 +195,12 @@ Crystal structure (ICSD/GNoME)
         +----------+------------+
                    |
                    v
-           McMillan Tc estimate
-           lambda = 0.646 -> Tc = 5.8 K
+      Inverse McMillan  (mu* = 0.13)
+      known:  N(Ef), omega_log, Tc(exp) = 5.8 K
+      solve:  Tc = (omega_log/1.2) exp[...]  for  lambda
+                   |
+                   v
+      lambda = 0.646   =>  moderate coupling
 ```
 
 ## Scripts
