@@ -59,7 +59,7 @@ My calculation picks up the story from the atomic coordinates and reproduces thi
 - **DFT** (GPAW, PBE) finds a thoroughly metallic system: **10 bands** cross the Fermi level, with a large density of states **N(E_F) = 21.6 states/eV** — the fingerprint of **Mo 4d electrons** piled up near E_F, exactly the electronic structure that favors Cooper pairing
 - **MACE-MP-0** (machine-learned interatomic potential) supports the **dynamical stability** of the structure — no significant imaginary phonon modes along the sampled high-symmetry path — with an approximate logarithmic average phonon frequency **omega_log = 278 K** (23.97 meV) and a highest sampled mode at **61.7 meV**. This calculation ran in **45 seconds**, compared with typical DFPT calculation times of several hours.
 - Feeding both into the **McMillan formula** and back-calculating from the experimental T_c gives **lambda = 0.65** — landing squarely in the **intermediate coupling** regime that Ruan et al. reported independently from heat capacity measurements
-- The whole pipeline — crystal structure to **T_c = 5.8 K** — runs in **under 10 minutes** on 96 threads
+- The whole pipeline — crystal structure to **T_c = 5.8 K** — runs in **~12 minutes** on 96 threads (DFT ~11.5 min; phonons under a minute)
 
 For context, **lambda = 0.65** sits right where you'd expect for a transition metal boride:
 
@@ -204,7 +204,7 @@ Crystal structure (ICSD/GNoME)
 | Script | Purpose | Runtime |
 |--------|---------|---------|
 | `mo5geb2_mlip.py` | MACE-MP-0 geometry optimization + energy | seconds |
-| `mo5geb2_dft.py` | DFT pipeline: SCF, DOS, band structure | ~8 min (96 threads) |
+| `mo5geb2_dft.py` | DFT pipeline: SCF, DOS, band structure | ~12 min (SCF 1.5 + DOS 2 + bands 8) |
 | `mo5geb2_plot.py` | ASCII + PNG plots for DOS and bands | seconds |
 | `mo5geb2_phonons.py` | MACE phonon dispersion + McMillan T_c | ~45 sec (1x1x1) |
 | `h2o_mlip.py` | MACE smoke test (water molecule optimization) | seconds |
@@ -225,9 +225,11 @@ DFT runtimes above were measured with `mpirun -np 96 --use-hwthread-cpus`.
 
 ### Prerequisites
 
-- Linux with MPI (OpenMPI or MPICH)
 - Python 3.11+
 - C compiler (for GPAW native extension)
+- System packages (apt): `libxc-dev openmpi-bin libopenmpi-dev
+  libscalapack-mpi-dev libfftw3-dev libopenblas-dev` — GPAW links against
+  these at build time; without MPI it runs single-threaded.
 
 ### Install
 
@@ -240,18 +242,24 @@ cd mo5geb2-dft-mlip
 uv venv --python 3.11
 source .venv/bin/activate
 
-# Install core dependencies
-uv pip install ase gpaw gpaw-data mace-torch scipy matplotlib
+# Install pinned dependencies (see requirements.txt)
+uv pip install -r requirements.txt
 
 # Verify GPAW + PAW datasets
 gpaw info
 gpaw test
 ```
 
-> **Note**: GPAW builds a native C extension at install time. If MPI, libxc, OpenBLAS,
-> or FFTW are available on the system, GPAW will link against them automatically.
+> **Note**: GPAW builds a native C extension at install time and needs system
+> packages: `libxc-dev openmpi-bin libopenmpi-dev libscalapack-mpi-dev
+> libfftw3-dev libopenblas-dev` (apt). It links against them automatically.
 > Without MPI, calculations run single-threaded. See the
 > [GPAW install guide](https://wiki.fysik.dtu.dk/gpaw/install.html) for details.
+
+> **Note**: MACE-MP-0 runs CPU-only here. The Quadro P1000 (sm_61) is too old
+> for the installed PyTorch (sm_70+), so CUDA is hidden with
+> `CUDA_VISIBLE_DEVICES=""`. The Makefile applies this and the thread-count
+> prefixes for you.
 
 ### Verify setup
 
@@ -261,6 +269,11 @@ ls $(python -c "import gpaw_data; print(gpaw_data.__path__[0])")/setups/ | grep 
 ```
 
 ## Usage
+
+Each stage has a `make` target (`make dft`, `make bands`, `make phonons`,
+`make phonons-221`, `make plot`, `make verify`) that sets the CPU-only env
+prefixes and MPI layout. Override the core count with `make phonons NPROC=48`.
+The explicit commands below show what each target runs.
 
 ### MLIP (geometry optimization + validation)
 

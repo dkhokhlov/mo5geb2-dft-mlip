@@ -1,0 +1,18 @@
+# Mo5GeB2 DFT + MLIP pipeline — pinned, verified working set.
+# Python 3.11.  Install with:  uv pip install -r requirements.txt
+#
+# System packages (apt, not pip): libxc-dev, openmpi-bin, libopenmpi-dev,
+# libscalapack-mpi-dev, libfftw3-dev, libopenblas-dev.  GPAW builds a native
+# C extension at install time and links against these.
+#
+# MACE-MP-0 runs CPU-only on this hardware: the Quadro P1000 (sm_61) is too
+# old for the PyTorch sm_70+ kernels.  A CPU build of torch is sufficient and
+# much smaller than the CUDA build; if you do install the CUDA wheel, hide the
+# GPU with CUDA_VISIBLE_DEVICES="" (the Makefile does this for you).
+
+ase==3.27.0
+gpaw==25.7.0
+gpaw-data==1.0.1
+mace-torch==0.3.14
+scipy==1.17.0
+matplotlib==3.10.8
