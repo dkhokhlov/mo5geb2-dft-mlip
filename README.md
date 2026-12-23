@@ -16,8 +16,8 @@ Mo₅GeB₂ is a type-II superconductor (T_c = 5.8 K) with the Cr₅B₃-type st
 Its stability was predicted by Google's [GNoME](https://deepmind.google/discover/blog/millions-of-new-materials-discovered-with-deep-learning/) project;
 superconductivity was subsequently confirmed experimentally.
 
-This repo contains a complete DFT + MLIP pipeline: ground-state electronic structure,
-band structure, density of states, phonon dispersion, and a McMillan T_c estimate.
+This repo contains a DFT + MLIP pipeline: ground-state electronic structure, band structure,
+density of states, phonon dispersion, and an inverse McMillan approach to estimate the electron–phonon coupling strength.
 
 </div>
 
@@ -70,7 +70,7 @@ For context, **lambda = 0.65** sits right where you'd expect for a transition me
 | MgB₂ | ~0.9 | 39 | Strong |
 | Nb | ~1.0 | 9.2 | Strong |
 
-This workflow demonstrates the **DFT → MLIP → property estimation** pipeline: ab initio electronic structure provides N(E_F), a machine-learned potential provides phonon frequencies at a fraction of the DFT cost, and together they recover the superconducting transition temperature from first principles.
+This workflow demonstrates a DFT + MLIP → property estimation pipeline: ab initio electronic structure calculations provide N(E_F), a machine-learned interatomic potential provides phonon frequencies at a fraction of the DFT cost, and an inverse McMillan approach assesses the consistency of the experimentally measured superconducting transition temperature with intermediate electron–phonon coupling.
 
 ## Sample Output
 
