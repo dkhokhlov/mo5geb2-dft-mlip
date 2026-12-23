@@ -52,7 +52,7 @@ Prior work in superconducting electronics: RSFQ digital devices and SFQ NDRO cel
 | lambda (back-calc) | 0.646 | McMillan formula |
 | T_c (experimental) | 5.8 K | Literature |
 
-Mo₅GeB₂ was flagged as thermodynamically stable by Google's **GNoME** screen of 2.2 million candidate crystals — but GNoME says nothing about superconductivity. That discovery came from Ruan et al. (2021), who synthesized it and found **T_c = 5.8 K** with **intermediate electron-phonon coupling** that exceeds the BCS weak-coupling limit.
+Mo₅GeB₂ was flagged as thermodynamically stable by Google's **GNoME** screen of 2.2 million candidate crystals (2023) — but GNoME says nothing about superconductivity. That discovery came from Ruan et al. (2021), who synthesized it and found **T_c = 5.8 K** with **intermediate electron-phonon coupling** that exceeds the BCS weak-coupling limit.
 
 My calculation picks up the story from the atomic coordinates and reproduces this picture from first principles:
 
@@ -70,7 +70,7 @@ For context, **lambda = 0.65** sits right where you'd expect for a transition me
 | MgB₂ | ~0.9 | 39 | Strong |
 | Nb | ~1.0 | 9.2 | Strong |
 
-This workflow demonstrates a DFT + MLIP → property estimation pipeline: ab initio electronic structure calculations provide N(E_F), a machine-learned interatomic potential provides phonon frequencies at a fraction of the DFT cost, and an inverse McMillan approach assesses the consistency of the experimentally measured superconducting transition temperature with intermediate electron–phonon coupling.
+This workflow demonstrates a **DFT + MLIP** → property estimation pipeline: ab initio electronic structure calculations provide N(E_F), a machine-learned interatomic potential provides phonon frequencies at a fraction of the DFT cost, and an **inverse McMillan approach** assesses the consistency of the experimentally measured superconducting transition temperature with intermediate electron–phonon coupling.
 
 ## Sample Output
 
