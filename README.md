@@ -304,16 +304,23 @@ python mo5geb2_plot.py --emin -5 --emax 3
 ### Phonons + T_c estimate
 
 ```bash
-# Default: 1x1x1 supercell (fast, ~45 sec)
+# Reproduce the reported numbers (lambda = 0.646, omega_log = 278 K).
+# Default: 1x1x1 supercell, mu* = 0.13, N(Ef) auto-read from mo5geb2_dos.dat.
 python mo5geb2_phonons.py
 
-# Better accuracy: 2x2x1 supercell (~10 min)
-python mo5geb2_phonons.py --supercell 2 2 1
+# Larger supercell for improved convergence (~5 min on 96 threads).
+# Use a SEPARATE --prefix: ASE Phonons caches force files in the prefix
+# directory, so reusing "mo5geb2" would silently reload the 1x1x1 forces.
+# Pass --n-ef 21.6 explicitly so the run does not depend on a dos.dat next
+# to the new prefix. This REFINES the reported numbers, it does not match
+# them: omega_log = 268.8 K, lambda = 0.653 (vs 278 K / 0.646 at 1x1x1).
+python mo5geb2_phonons.py --supercell 2 2 1 \
+    --prefix mo5geb2_221 --n-ef 21.6
 
-# Override N(Ef) from DFT
+# Override N(Ef) from DFT (otherwise read from {prefix}_dos.dat)
 python mo5geb2_phonons.py --n-ef 21.6
 
-# Adjust Coulomb pseudopotential
+# Adjust Coulomb pseudopotential (default 0.13, typical 0.10-0.15)
 python mo5geb2_phonons.py --mu-star 0.10
 ```
 
@@ -363,7 +370,10 @@ Mo5GeB2 - Cr5B3-type (I4/mcm, No. 140)
 
 - **Phonon supercell**: The default 1x1x1 supercell captures short-range forces only.
   Use `--supercell 2 2 1` or larger for publication-quality phonon frequencies.
-  `omega_log` from 1x1x1 can be off by 20-50%.
+  Measured on this structure, going 1x1x1 -> 2x2x1 shifts `omega_log` from 278 K to
+  269 K (-3.4%) and the back-calculated `lambda` from 0.646 to 0.653 (+1.1%) — both
+  still in the moderate-coupling regime. Use a separate `--prefix` when changing the
+  supercell (see the Usage block above).
 
 - **Electron-phonon coupling**: The McMillan lambda is back-calculated from experimental
   T_c, not computed from first principles. A proper calculation requires DFPT
